@@ -220,14 +220,7 @@ export default function Contact() {
                 M&apos;appeler
               </motion.a>
 
-              {/* Petit encart "formulaire à venir" */}
-              <div className="mt-8 pt-6 border-t border-neutral-100">
-                <p className="text-xs text-neutral-500 text-center leading-relaxed">
-                  💡 Un formulaire de contact sera bientôt disponible.
-                  <br />
-                  En attendant, je réponds à chaque email sous 24h ⏱️
-                </p>
-              </div>
+            
             </div>
           </motion.div>
         </div>
