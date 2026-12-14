@@ -26,7 +26,7 @@ export default function Hero() {
 
   return (
     <section id="hero" className="relative min-h-screen flex items-center overflow-hidden bg-[#F5F2EB] text-neutral-900">
-      {/* ============ FOND ANIMÉ ============ */}
+      {/* ============ FOND ANIMÉ =========== */}
       <div
         className="absolute inset-0 opacity-[0.12] pointer-events-none"
         style={{
