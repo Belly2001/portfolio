@@ -5,39 +5,7 @@ import Image from 'next/image';
 
 export default function Presentation() {
   return (
-    <section id="presentation" className="relative py-24 lg:py-32 bg-[#F5F2EB] text-neutral-900 overflow-hidden">
-      {/* ============ FOND ANIMÉ ============ */}
-      <div
-        className="absolute inset-0 opacity-[0.05] pointer-events-none"
-        style={{
-          backgroundImage: `linear-gradient(45deg, #2563eb 1px, transparent 1px),
-                            linear-gradient(-45deg, #2563eb 1px, transparent 1px)`,
-          backgroundSize: '80px 80px',
-        }}
-      />
-
-      <motion.div
-        className="absolute w-[500px] h-[500px] rounded-full bg-sky-300/40 blur-[90px] pointer-events-none"
-        style={{ top: '5%', right: '-150px' }}
-        animate={{
-          scale: [1, 1.15, 1],
-          opacity: [0.4, 0.6, 0.4],
-          x: [0, -40, 0],
-        }}
-        transition={{ duration: 15, repeat: Infinity, ease: 'easeInOut' }}
-      />
-
-      <motion.div
-        className="absolute w-[450px] h-[450px] rounded-full bg-orange-200/50 blur-[90px] pointer-events-none"
-        style={{ bottom: '10%', left: '-100px' }}
-        animate={{
-          scale: [1.1, 1, 1.1],
-          opacity: [0.4, 0.6, 0.4],
-          y: [0, -30, 0],
-        }}
-        transition={{ duration: 18, repeat: Infinity, ease: 'easeInOut' }}
-      />
-
+    <section id="presentation" className="relative pt-14 pb-24 lg:pt-20 lg:pb-32 bg-[#F5F2EB] text-neutral-900 overflow-hidden">
       <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-12">
         {/* ============ GRID : PHOTO (plus large) | TEXTE ============ */}
         <div className="grid lg:grid-cols-[1.4fr_1fr] gap-10 lg:gap-14 items-center">
@@ -50,16 +18,6 @@ export default function Presentation() {
             transition={{ duration: 0.7 }}
             className="relative"
           >
-            {/* Halo coloré derrière */}
-            <motion.div
-              className="absolute -inset-6 rounded-3xl bg-gradient-to-br from-blue-400/40 via-sky-400/30 to-orange-300/40 blur-3xl pointer-events-none"
-              animate={{
-                scale: [1, 1.03, 1],
-                opacity: [0.5, 0.7, 0.5],
-              }}
-              transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut' }}
-            />
-
             {/* Photo workspace */}
             <motion.div
               whileHover={{ scale: 1.02 }}
@@ -67,7 +25,7 @@ export default function Presentation() {
               className="relative w-full aspect-[4/3] rounded-3xl overflow-hidden shadow-2xl ring-2 ring-white"
             >
               <Image
-                src="/Presentation.png"
+                src="/Presentation.webp"
                 alt="Don dans son environnement de développement Full Stack"
                 fill
                 className="object-cover"
@@ -75,27 +33,6 @@ export default function Presentation() {
               />
             </motion.div>
 
-            {/* Badge "Disponible" flottant en bas */}
-            <motion.div
-              initial={{ opacity: 0, scale: 0 }}
-              whileInView={{ opacity: 1, scale: 1 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.4, delay: 0.4 }}
-              className="absolute -bottom-5 left-6 bg-white rounded-2xl px-5 py-3 shadow-xl border border-neutral-200 flex items-center gap-3"
-            >
-              <span className="relative flex h-3 w-3">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
-                <span className="relative inline-flex rounded-full h-3 w-3 bg-green-500"></span>
-              </span>
-              <div>
-                <div className="text-sm font-bold text-neutral-900 leading-tight">
-                  Disponible
-                </div>
-                <div className="text-xs text-neutral-500 leading-tight">
-                  Pour une alternance
-                </div>
-              </div>
-            </motion.div>
           </motion.div>
 
           {/* ============ COLONNE DROITE : TEXTE ============ */}

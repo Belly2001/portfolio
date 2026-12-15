@@ -2,15 +2,14 @@
 
 import { motion, AnimatePresence } from 'framer-motion';
 import { useState, useEffect } from 'react';
-import { Menu, X } from 'lucide-react';
+import { Menu, X, ArrowRight } from 'lucide-react';
 
 const NAV_LINKS = [
   { label: 'Accueil', href: '#hero' },
   { label: 'À propos', href: '#presentation' },
-  { label: 'Parcours', href: '#parcours' },
   { label: 'Projets', href: '#projects' },
   { label: 'Compétences', href: '#skills' },
-  { label: 'Contact', href: '#contact' },
+  { label: 'Parcours', href: '#parcours' },
 ];
 
 export default function Navbar() {
@@ -27,32 +26,25 @@ export default function Navbar() {
 
   return (
     <>
+      {/* Barre flottante bleu nuit, arrondie, qui reste en haut */}
       <motion.nav
         initial={{ y: -100 }}
         animate={{ y: 0 }}
         transition={{ duration: 0.5 }}
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-          scrolled
-            ? 'bg-white/70 backdrop-blur-xl border-b border-neutral-200/50 shadow-sm'
-            : 'bg-transparent'
-        }`}
+        className="fixed top-0 left-0 right-0 z-50 px-4 pt-4"
       >
-        <div className="max-w-6xl mx-auto px-6 lg:px-12 py-4 flex items-center justify-between">
-          {/* LOGO */}
-          <a
-            href="#hero"
-            className="text-lg font-bold text-neutral-900 tracking-tight hover:text-blue-600 transition-colors"
-          >
-            Mon PortFolio<span className="text-blue-600"></span>
-          </a>
-
+        <div
+          className={`max-w-6xl mx-auto px-5 lg:px-6 py-3 flex items-center justify-between rounded-2xl border border-white/10 backdrop-blur-xl transition-all duration-300 ${
+            scrolled ? 'bg-[#0A1630]/90 shadow-lg shadow-black/20' : 'bg-[#0A1630]/60'
+          }`}
+        >
           {/* NAV DESKTOP */}
-          <ul className="hidden md:flex items-center gap-8">
+          <ul className="hidden md:flex flex-1 items-center justify-center gap-10 lg:gap-12">
             {NAV_LINKS.map((link) => (
               <li key={link.href}>
                 <a
                   href={link.href}
-                  className="text-sm font-medium text-neutral-700 hover:text-blue-600 transition-colors"
+                  className="relative py-1 text-base font-semibold text-white/90 hover:text-white transition-colors after:absolute after:left-0 after:-bottom-0.5 after:h-0.5 after:w-full after:rounded-full after:bg-sky-400 after:origin-left after:scale-x-0 hover:after:scale-x-100 after:transition-transform after:duration-300"
                 >
                   {link.label}
                 </a>
@@ -60,11 +52,19 @@ export default function Navbar() {
             ))}
           </ul>
 
+          {/* BOUTON D'ACTION DESKTOP */}
+          <a
+            href="#contact"
+            className="hidden md:inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-sky-400 hover:bg-sky-300 text-[#0A1630] text-sm font-semibold transition-colors"
+          >
+            Me contacter
+            <ArrowRight className="w-4 h-4" />
+          </a>
 
           {/* BURGER MOBILE */}
           <button
             onClick={() => setMobileOpen(!mobileOpen)}
-            className="md:hidden flex items-center justify-center w-10 h-10 rounded-lg bg-white/50 border border-neutral-200 text-neutral-900"
+            className="md:hidden ml-auto flex items-center justify-center w-10 h-10 rounded-lg bg-white/10 border border-white/15 text-white"
             aria-label="Menu"
           >
             {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
@@ -79,7 +79,7 @@ export default function Navbar() {
             initial={{ opacity: 0, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
-            className="fixed top-16 left-4 right-4 z-40 md:hidden bg-white rounded-2xl border border-neutral-200 shadow-xl p-4"
+            className="fixed top-20 left-4 right-4 z-40 md:hidden bg-[#0A1630] rounded-2xl border border-white/10 shadow-xl p-4"
           >
             <ul className="flex flex-col gap-1">
               {NAV_LINKS.map((link) => (
@@ -87,7 +87,7 @@ export default function Navbar() {
                   <a
                     href={link.href}
                     onClick={() => setMobileOpen(false)}
-                    className="block px-4 py-3 text-base font-medium text-neutral-700 hover:bg-neutral-50 rounded-lg transition-colors"
+                    className="block px-4 py-3 text-base font-semibold text-white/90 hover:bg-white/5 hover:text-white rounded-lg transition-colors"
                   >
                     {link.label}
                   </a>
@@ -97,7 +97,7 @@ export default function Navbar() {
                 <a
                   href="#contact"
                   onClick={() => setMobileOpen(false)}
-                  className="block px-4 py-3 text-base font-medium bg-neutral-900 text-white rounded-lg text-center"
+                  className="block px-4 py-3 text-base font-semibold bg-sky-400 text-[#0A1630] rounded-lg text-center"
                 >
                   Me contacter
                 </a>

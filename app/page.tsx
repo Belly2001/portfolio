@@ -15,10 +15,10 @@ export default function Home() {
       <main className="bg-[#F5F2EB]">
         <Hero />
         <Presentation />
-        <Parcours />
         <Projects />
         <SkillsMarquee />
         <Skills />
+        <Parcours />
         <Contact />
       </main>
       <Footer />
