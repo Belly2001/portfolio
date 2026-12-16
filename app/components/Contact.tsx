@@ -6,7 +6,7 @@ import { FaGithub, FaLinkedin } from 'react-icons/fa';
 
 export default function Contact() {
   return (
-    <section id="contact" className="relative py-24 lg:py-32 bg-[#F5F2EB] text-neutral-900 overflow-hidden">
+    <section id="contact" className="relative py-24 lg:py-32 bg-[#FCFCFD] text-neutral-900 overflow-hidden">
       {/* Grille de fond */}
       <div
         className="absolute inset-0 opacity-[0.04] pointer-events-none"

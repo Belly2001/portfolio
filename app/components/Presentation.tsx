@@ -5,7 +5,7 @@ import Image from 'next/image';
 
 export default function Presentation() {
   return (
-    <section id="presentation" className="relative pt-14 pb-24 lg:pt-20 lg:pb-32 bg-[#F5F2EB] text-neutral-900 overflow-hidden">
+    <section id="presentation" className="relative pt-14 pb-10 lg:pt-20 lg:pb-14 bg-[#FCFCFD] text-neutral-900 overflow-hidden">
       <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-12">
         {/* ============ GRID : PHOTO (plus large) | TEXTE ============ */}
         <div className="grid lg:grid-cols-[1.4fr_1fr] gap-10 lg:gap-14 items-center">

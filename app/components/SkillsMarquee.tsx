@@ -80,8 +80,8 @@ function MarqueeRow({ skills, reverse = false }: { skills: Skill[]; reverse?: bo
   return (
     <div className="relative py-8 bg-white/40 backdrop-blur-xl overflow-hidden border-y border-white/60">
       {/* Gradient fade sur les côtés */}
-      <div className="absolute left-0 top-0 bottom-0 w-32 bg-gradient-to-r from-[#F5F2EB] to-transparent z-10 pointer-events-none" />
-      <div className="absolute right-0 top-0 bottom-0 w-32 bg-gradient-to-l from-[#F5F2EB] to-transparent z-10 pointer-events-none" />
+      <div className="absolute left-0 top-0 bottom-0 w-32 bg-gradient-to-r from-[#FCFCFD] to-transparent z-10 pointer-events-none" />
+      <div className="absolute right-0 top-0 bottom-0 w-32 bg-gradient-to-l from-[#FCFCFD] to-transparent z-10 pointer-events-none" />
 
       <div className="flex overflow-hidden">
         <div className={`flex ${reverse ? 'animate-marquee-reverse' : 'animate-marquee'} whitespace-nowrap`}>

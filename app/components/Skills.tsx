@@ -108,7 +108,7 @@ const CATEGORIES: Category[] = [
 
 export default function Skills() {
   return (
-    <section id="skills" className="relative py-24 lg:py-32 bg-[#F5F2EB] text-neutral-900 overflow-hidden">
+    <section id="skills" className="relative py-24 lg:py-32 bg-[#FCFCFD] text-neutral-900 overflow-hidden">
       {/* Grille de fond discrète */}
       {/* Grille de fond avec effet au scroll */}
       <motion.div

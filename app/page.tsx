@@ -12,7 +12,7 @@ export default function Home() {
   return (
     <>
       <Navbar />
-      <main className="bg-[#F5F2EB]">
+      <main className="bg-[#FCFCFD]">
         <Hero />
         <Presentation />
         <Projects />

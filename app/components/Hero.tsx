@@ -78,7 +78,7 @@ export default function Hero() {
             >
               Disponible maintenant
             </p>
-            <h2 className="text-xl md:text-2xl lg:text-3xl font-bold tracking-tight text-sky-400 leading-tight">
+            <h2 className="text-xl md:text-2xl lg:text-xl font-bold tracking-tight text-sky-400 leading-tight">
               En recherche d&apos;alternance
             </h2>
           </motion.div>
