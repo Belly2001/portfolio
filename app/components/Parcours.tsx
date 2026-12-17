@@ -1,284 +1,233 @@
 'use client';
 
+import Image from 'next/image';
 import { motion } from 'framer-motion';
-import { GraduationCap, Briefcase, Heart } from 'lucide-react';
+import { Briefcase, GraduationCap, Music } from 'lucide-react';
 
+type Item = {
+  period: string;
+  title: string;
+  place: string;
+  bullets?: string[];
+  description?: string;
+  current?: boolean;
+  logo?: string;
+  logoBg: string;
+  stack?: string[];
+  hardSkills?: string;
+};
 
-const FORMATION = [
+const EXPERIENCES: Item[] = [
   {
-    period: '2026 — 2028',
-    title: 'Mastère Expert Full Stack',
-    place: 'Campus Ynov Toulouse',
+    period: '09/2026 → Présent',
+    title: 'Développeur Full Stack · Bénévolat',
+    place: 'Association Chœur Céleste · CANTOR',
     bullets: [
-      'Titre RNCP niveau 7 (Bac+5) sur 2 ans (M1 + M2)',
-      'Full Stack avancé : React, Next.js, APIs REST / GraphQL, microservices',
-      'Architecture logicielle (Clean Architecture, Domain-Driven Design)',
-      'DevOps & cloud natif : Docker, Kubernetes, CI/CD, GitOps',
-      'Qualité & sécurité : TDD, tests E2E, OWASP, DevSecOps',
-      'Intégration de l\'IA générative : LLM, RAG, prompt engineering',
+      "Conception et développement de CANTOR, une application web progressive (PWA) de gestion de la chorale",
+      'Modélisation et sécurisation de la base PostgreSQL sous Supabase : règles RLS, authentification, vérification des rôles côté serveur',
+      "Intégration de l'API Claude (Anthropic) pour transcrire et mettre en forme automatiquement les paroles (OCR + IA) depuis Word, PDF et photos",
     ],
+    stack: ['Next.js 16', 'React 19', 'TypeScript', 'Tailwind CSS', 'Docker', 'Supabase', 'API Claude'],
     current: true,
+    // Remplace par '/parcours/cantor.webp' quand l'image ChatGPT sera prête
+    logo: undefined,
+    logoBg: '#0A1630',
   },
   {
-    period: '2025 — 2026',
-    title: 'Licence 3 MIASHS - Parcours Informatique',
-    place: 'Université Toulouse - Jean Jaurès',
-    bullets: [],
-    current: false,
-  },
-];
-
-const EXPERIENCES = [
-  {
-    period: '04/2026 — 06/2026',
+    period: '04/2026 → 06/2026',
     title: 'Développeur Frontend · Stage',
     place: 'Totem Numérique · Toulouse',
     bullets: [
-      'Développement du produit MonitorCostSupplier (outil de suivi des coûts fournisseurs)',
-      'Dashboard analytique interactif : graphiques dynamiques, filtres temporels, vues comparatives',
-      'Formulaire multi-fournisseurs avec validation côté client et API REST sécurisées par JWT',
-      'Filtre temporel partagé via React Context pour synchroniser l\'affichage sur l\'ensemble du dashboard',
-      'Travail en binôme avec le développeur backend en méthode Agile (sprints, dailies, reviews)',
+      "Conception et développement de MonitorCostSupplier, un outil interne de suivi des coûts fournisseurs, en méthode Agile (sprints, dailies, revues de sprint)",
+      'Dashboard analytique interactif (graphiques dynamiques, filtres temporels, vues comparatives) pour visualiser les coûts et repérer les écarts entre fournisseurs',
+      "Formulaire multi-fournisseurs avec validation côté client et consommation d'API REST sécurisées par JWT",
     ],
-    icon: Briefcase,
-    accent: 'blue',
+    stack: ['Next.js 14', 'React 18', 'JavaScript', 'Recharts', 'API REST', 'JWT', 'Docker', 'GitLab'],
+    logo: '/parcours/totem-logo.png',
+    logoBg: '#3B3B3B',
   },
   {
-    period: '03 / 2022 → Actuel',
-    title: 'Employé Polyvalent',
-    place: 'Flunch · Labège',
+    period: '03/2022 → 10/2026',
+    title: 'Employé polyvalent',
+    place: 'Flunch · Roques · Blagnac · Labège',
     bullets: [
-      'Gestion du stress et de la pression dans un environnement à forte affluence',
-      'Polyvalence sur plusieurs postes',
-      'Gestion simultanée de tâches multiples et respect des procédures qualité',
+      'Gestion du stress et de la pression en période de forte affluence',
+      'Gestion de tâches multiples et respect des procédures qualité',
     ],
-    icon: Briefcase,
-    accent: 'orange',
+    logo: '/parcours/flunch.svg',
+    logoBg: '#FFFFFF',
   },
   {
-    period: '2016 — 2021',
+    period: '2016 → 2021',
     title: 'Bénévole',
-    place: "Communauté Sant'Egidio",
-    description: '5 ans d\'engagement associatif au service des personnes en précarité.',
-    icon: Heart,
-    accent: 'rose',
+    place: "Communauté Sant'Egidio Burundi",
+    description: "5 ans d'engagement associatif au service des personnes agées.",
+    logo: '/parcours/santegidio.png',
+    logoBg: '#192A68',
   },
 ];
 
-export default function Parcours() {
+const FORMATION: Item[] = [
+  {
+    period: '2026 → 2028',
+    title: 'Mastère Expert en Développement Full Stack',
+    place: 'Campus Ynov · Toulouse',
+    description:
+      "Titre RNCP niveau 7 « Expert en Développement Full Stack » (Bac+5).",
+    hardSkills:
+      "Intégration de l'IA générative (API de modèles de langage, RAG, prompt engineering), API REST en Clean Architecture, microservices et GraphQL, SQL avancé et MongoDB, TDD et tests de bout en bout, CI/CD, Docker et Kubernetes, sécurité OWASP et DevSecOps.",
+    current: true,
+    logo: '/parcours/ynov.svg',
+    logoBg: '#FFFFFF',
+  },
+  {
+    period: '2025 → 2026',
+    title: 'Licence 3 MIASHS · Parcours Informatique',
+    place: 'Université Toulouse - Jean Jaurès',
+    logo: '/parcours/ut2j-logo.png',
+    logoBg: '#FFFFFF',
+  },
+];
+
+type Theme = { accent: string; place: string; line: string };
+
+const SKY: Theme = { accent: '#7DD3FC', place: '#BAE6FD', line: 'rgba(125,211,252,0.35)' };
+const VIOLET: Theme = { accent: '#C4B5FD', place: '#DDD6FE', line: 'rgba(196,181,253,0.35)' };
+
+function Logo({ item }: { item: Item }) {
   return (
-    <section id="parcours" className="relative py-24 lg:py-32 bg-[#FCFCFD] text-neutral-900 overflow-hidden">
-      {/* ============ FOND ANIMÉ ============ */}
+    <div
+      className="relative w-12 h-12 md:w-14 md:h-14 rounded-xl border border-white/40 overflow-hidden flex-shrink-0 flex items-center justify-center shadow-[0_0_28px_rgba(255,255,255,0.35)]"
+      style={{ background: item.logoBg }}
+    >
+      {item.logo ? (
+        <Image src={item.logo} alt={item.place} fill className="object-contain p-1.5" sizes="56px" />
+      ) : (
+        <Music className="w-5 h-5 text-sky-400" />
+      )}
+    </div>
+  );
+}
+
+function Timeline({
+  title,
+  icon: Icon,
+  items,
+  theme,
+}: {
+  title: string;
+  icon: typeof Briefcase;
+  items: Item[];
+  theme: Theme;
+}) {
+  return (
+    <div>
       <div
-        className="absolute inset-0 opacity-[0.05] pointer-events-none"
-        style={{
-          backgroundImage: `linear-gradient(to right, #2563eb 1px, transparent 1px),
-                            linear-gradient(to bottom, #2563eb 1px, transparent 1px)`,
-          backgroundSize: '60px 60px',
-        }}
-      />
+        className="flex items-center gap-2 pb-3 mb-8 border-b text-sm font-bold uppercase tracking-wider"
+        style={{ color: theme.accent, borderColor: theme.line }}
+      >
+        <Icon className="w-4 h-4" />
+        {title}
+      </div>
 
-      {/* Blob bleu */}
-      <motion.div
-        className="absolute w-[500px] h-[500px] rounded-full bg-blue-400/40 blur-[90px] pointer-events-none"
-        style={{ top: '10%', left: '-100px' }}
-        animate={{
-          scale: [1, 1.15, 1],
-          opacity: [0.4, 0.6, 0.4],
-          x: [0, 60, 0],
-        }}
-        transition={{ duration: 16, repeat: Infinity, ease: 'easeInOut' }}
-      />
-
-      {/* Blob violet */}
-      <motion.div
-        className="absolute w-[450px] h-[450px] rounded-full bg-purple-300/40 blur-[90px] pointer-events-none"
-        style={{ bottom: '10%', right: '-100px' }}
-        animate={{
-          scale: [1.1, 1, 1.1],
-          opacity: [0.4, 0.6, 0.4],
-          y: [0, -30, 0],
-        }}
-        transition={{ duration: 20, repeat: Infinity, ease: 'easeInOut' }}
-      />
-
-      <div className="relative z-10 max-w-6xl mx-auto px-6 lg:px-12">
-        {/* ============ TITRE ============ */}
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-100px' }}
-          transition={{ duration: 0.6 }}
-          className="mb-16 text-center"
-        >
-          <div className="inline-flex items-center gap-3 mb-4">
-            <div className="w-10 h-[2px] bg-blue-600" />
-            <span className="text-sm font-semibold text-blue-600 uppercase tracking-wider">
-              Mon parcours
-            </span>
-            <div className="w-10 h-[2px] bg-blue-600" />
-          </div>
-          <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight mb-4">
-            Expériences & <span className="text-blue-600">Formation</span>
-          </h2>
-        </motion.div>
-
-        {/* ============ GRID 2 COLONNES ============ */}
-        <div className="grid lg:grid-cols-2 gap-8 lg:gap-12">
-
-          {/* ============ COLONNE GAUCHE : EXPÉRIENCES ============ */}
-          <motion.div
-            initial={{ opacity: 0, x: -30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, margin: '-100px' }}
-            transition={{ duration: 0.6 }}
+      <ol className="relative ml-1.5 border-l" style={{ borderColor: theme.line }}>
+        {items.map((item, i) => (
+          <motion.li
+            key={item.title}
+            initial={{ opacity: 0, y: 12 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: '-40px' }}
+            transition={{ duration: 0.35, delay: i * 0.05 }}
+            className="relative pl-6 md:pl-8 pb-9 last:pb-0"
           >
-            {/* En-tête de colonne */}
-            <div className="flex items-center gap-3 mb-8">
-              <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-orange-500 to-amber-500 flex items-center justify-center shadow-lg">
-                <Briefcase className="w-5 h-5 text-white" />
-              </div>
-              <h3 className="text-2xl md:text-3xl font-bold text-neutral-900">
-                Expériences
-              </h3>
+            <span
+              className="absolute -left-[6px] top-1.5 w-[11px] h-[11px] rounded-full ring-4 ring-[#0A1630] shadow-[0_0_14px_rgba(255,255,255,0.6)]"
+              style={{ background: theme.accent }}
+            />
+
+            <div className="flex items-center gap-3 mb-1.5">
+              <span className="font-mono text-xs font-bold uppercase tracking-wider" style={{ color: theme.accent }}>
+                {item.period}
+              </span>
+              {item.current && (
+                <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-emerald-300">
+                  <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
+                  En cours
+                </span>
+              )}
             </div>
 
-            {/* Items */}
-            <div className="space-y-5">
-              {EXPERIENCES.map((item, index) => {
-                const Icon = item.icon;
-                const accentColors = {
-                  blue: 'from-blue-500 to-cyan-500',
-                  orange: 'from-orange-500 to-amber-500',
-                  rose: 'from-rose-500 to-pink-500',
-                };
-                return (
-                  <motion.div
-                    key={item.title}
-                    initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true, margin: '-50px' }}
-                    transition={{ duration: 0.5, delay: index * 0.1 }}
-                    whileHover={{ y: -3 }}
-                    className="relative p-5 bg-white/80 backdrop-blur rounded-2xl border border-neutral-200 hover:border-blue-300 hover:shadow-xl transition-all"
-                  >
-                    {/* Icône */}
-                    <div className="flex items-start gap-3 mb-2">
-                      <div className={`w-8 h-8 rounded-lg bg-gradient-to-br ${accentColors[item.accent as keyof typeof accentColors]} flex items-center justify-center shadow flex-shrink-0`}>
-                        <Icon className="w-4 h-4 text-white" />
-                      </div>
-                      <div className="flex-1">
-                        {/* Période */}
-                        <div className="text-xs font-semibold text-blue-600 uppercase tracking-wider mb-1">
-                          {item.period}
-                        </div>
-                        {/* Titre */}
-                        <h4 className="text-lg font-bold text-neutral-900 leading-tight">
-                          {item.title}
-                        </h4>
-                      </div>
-                    </div>
+            <div className="flex items-start gap-4">
+              <Logo item={item} />
+              <div className="min-w-0">
+                <h4 className="text-base md:text-lg font-semibold text-white leading-snug">{item.title}</h4>
+                <p className="text-sm font-semibold" style={{ color: theme.place }}>
+                  {item.place}
+                </p>
 
-                    {/* Lieu */}
-                    <div className="text-sm text-neutral-600 mb-3 ml-11">
-                      {item.place}
-                    </div>
-
-                  {/* Description — puces ou texte */}
-                  {item.bullets ? (
-                    <ul className="text-sm text-neutral-700 leading-relaxed ml-11 space-y-1.5">
-                      {item.bullets.map((bullet, i) => (
-                        <li key={i} className="flex items-start gap-2">
-                          <span className="text-blue-600 mt-0.5 flex-shrink-0">▸</span>
-                          <span>{bullet}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  ) : (
-                    <p className="text-sm text-neutral-700 leading-relaxed ml-11">
-                      {(item as { description?: string }).description}
-                    </p>
-                  )}
-                  </motion.div>
-                );
-              })}
-            </div>
-          </motion.div>
-
-          {/* ============ COLONNE DROITE : FORMATION ============ */}
-          <motion.div
-            initial={{ opacity: 0, x: 30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, margin: '-100px' }}
-            transition={{ duration: 0.6 }}
-          >
-            {/* En-tête de colonne */}
-            <div className="flex items-center gap-3 mb-8">
-              <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-blue-500 to-sky-500 flex items-center justify-center shadow-lg">
-                <GraduationCap className="w-5 h-5 text-white" />
-              </div>
-              <h3 className="text-2xl md:text-3xl font-bold text-neutral-900">
-                Formation
-              </h3>
-            </div>
-
-            {/* Items */}
-            <div className="space-y-5">
-              {FORMATION.map((item, index) => (
-                <motion.div
-                  key={item.title}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, margin: '-50px' }}
-                  transition={{ duration: 0.5, delay: index * 0.1 }}
-                  whileHover={{ y: -3 }}
-                  className="relative p-5 bg-white/80 backdrop-blur rounded-2xl border border-neutral-200 hover:border-blue-300 hover:shadow-xl transition-all"
-                >
-                  {/* Badge "En cours" */}
-                  {item.current && (
-                    <div className="absolute top-5 right-5 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-green-500/10 border border-green-500/30 text-green-700 text-xs font-semibold">
-                      <span className="relative flex h-1.5 w-1.5">
-                        <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
-                        <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-green-500"></span>
-                      </span>
-                      En cours
-                    </div>
-                  )}
-
-                  {/* Période */}
-                  <div className="text-xs font-semibold text-blue-600 uppercase tracking-wider mb-2">
-                    {item.period}
-                  </div>
-
-                  {/* Titre */}
-                  <h4 className="text-lg font-bold text-neutral-900 mb-1">
-                    {item.title}
-                  </h4>
-
-                  {/* Lieu */}
-                  <div className="text-sm text-neutral-600 mb-3">
-                    {item.place}
-                  </div>
-
-                {/* Description — puces ou texte */}
-                {item.bullets ? (
-                  <ul className="text-sm text-neutral-700 leading-relaxed space-y-1.5">
-                    {item.bullets.map((bullet, i) => (
-                      <li key={i} className="flex items-start gap-2">
-                        <span className="text-blue-600 mt-0.5 flex-shrink-0">▸</span>
-                        <span>{bullet}</span>
+                {item.bullets && (
+                  <ul className="mt-3 space-y-1.5 text-sm text-white/90 leading-relaxed">
+                    {item.bullets.map((b) => (
+                      <li key={b} className="flex gap-2">
+                        <span className="mt-[9px] h-1 w-1 rounded-full flex-shrink-0" style={{ background: theme.accent }} />
+                        <span>{b}</span>
                       </li>
                     ))}
                   </ul>
-                ) : (
-                  <p className="text-sm text-neutral-700 leading-relaxed">
-                    {(item as { description?: string }).description}
+                )}
+                {item.description && (
+                  <p className="mt-2 text-sm text-white/90 leading-relaxed">{item.description}</p>
+                )}
+                {item.hardSkills && (
+                  <p className="mt-3 text-sm text-white/90 leading-relaxed">
+                    <span className="font-bold" style={{ color: theme.place }}>Hard skills : </span>
+                    {item.hardSkills}
                   </p>
                 )}
-                </motion.div>
-              ))}
+                {item.stack && (
+                  <div className="mt-3 flex flex-wrap gap-1.5">
+                    {item.stack.map((t) => (
+                      <span
+                        key={t}
+                        className="px-2 py-0.5 rounded-md text-[11px] font-semibold border text-white shadow-[0_0_10px_rgba(255,255,255,0.12)]"
+                        style={{ borderColor: theme.line, background: 'rgba(255,255,255,0.08)' }}
+                      >
+                        {t}
+                      </span>
+                    ))}
+                  </div>
+                )}
+              </div>
             </div>
-          </motion.div>
+          </motion.li>
+        ))}
+      </ol>
+    </div>
+  );
+}
+
+export default function Parcours() {
+  return (
+    <section id="parcours" className="pt-8 pb-16 lg:pt-10 lg:pb-20 bg-[#0A1630]">
+      <div className="max-w-6xl mx-auto px-6 lg:px-12">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: '-80px' }}
+          transition={{ duration: 0.5 }}
+          className="mb-10"
+        >
+          <span className="inline-block mb-5 px-6 py-2.5 rounded-full bg-white text-[#0A1630] text-base md:text-lg font-semibold">
+            Parcours
+          </span>
+          <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight text-white">
+            Expériences & Formation
+          </h2>
+        </motion.div>
+
+        <div className="grid lg:grid-cols-2 gap-14 lg:gap-12">
+          <Timeline title="Expériences" icon={Briefcase} items={EXPERIENCES} theme={SKY} />
+          <Timeline title="Formation" icon={GraduationCap} items={FORMATION} theme={VIOLET} />
         </div>
       </div>
     </section>

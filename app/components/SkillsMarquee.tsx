@@ -78,10 +78,10 @@ function MarqueeRow({ skills, reverse = false }: { skills: Skill[]; reverse?: bo
   const doubledSkills = [...skills, ...skills];
 
   return (
-    <div className="relative py-8 bg-white/40 backdrop-blur-xl overflow-hidden border-y border-white/60">
-      {/* Gradient fade sur les côtés */}
-      <div className="absolute left-0 top-0 bottom-0 w-32 bg-gradient-to-r from-[#FCFCFD] to-transparent z-10 pointer-events-none" />
-      <div className="absolute right-0 top-0 bottom-0 w-32 bg-gradient-to-l from-[#FCFCFD] to-transparent z-10 pointer-events-none" />
+    <div className="relative py-3 overflow-hidden">
+      {/* Fondus sur les côtés, de la couleur du cadre des projets */}
+      <div className="absolute left-0 top-0 bottom-0 w-20 bg-gradient-to-r from-[#E2EEFA] to-transparent z-10 pointer-events-none" />
+      <div className="absolute right-0 top-0 bottom-0 w-20 bg-gradient-to-l from-[#E2EEFA] to-transparent z-10 pointer-events-none" />
 
       <div className="flex overflow-hidden">
         <div className={`flex ${reverse ? 'animate-marquee-reverse' : 'animate-marquee'} whitespace-nowrap`}>
@@ -110,11 +110,11 @@ function MarqueeRow({ skills, reverse = false }: { skills: Skill[]; reverse?: bo
 
 export default function SkillsMarquee() {
   return (
-    <section className="py-12 flex flex-col gap-10">
+    <div className="flex flex-col gap-6">
       {/* Bandeau 1 : vers la gauche */}
       <MarqueeRow skills={SKILLS_TOP} />
       {/* Bandeau 2 : vers la droite */}
       <MarqueeRow skills={SKILLS_BOTTOM} reverse />
-    </section>
+    </div>
   );
 }

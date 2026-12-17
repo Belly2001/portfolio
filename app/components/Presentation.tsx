@@ -5,10 +5,29 @@ import Image from 'next/image';
 
 export default function Presentation() {
   return (
-    <section id="presentation" className="relative pt-14 pb-10 lg:pt-20 lg:pb-14 bg-[#FCFCFD] text-neutral-900 overflow-hidden">
+    <section id="presentation" className="relative pt-8 pb-10 lg:pt-10 lg:pb-14 bg-[#FCFCFD] text-neutral-900 overflow-hidden">
       <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-12">
+        {/* ============ EN-TÊTE : « À propos de moi » + « Qui suis-je ? » ============ */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.5 }}
+          className="mb-5 lg:mb-6"
+        >
+          <div className="flex items-center gap-3 mb-3">
+            <div className="w-10 h-[2px] bg-blue-600" />
+            <span className="text-sm font-semibold text-blue-600 uppercase tracking-wider">
+              À propos de moi
+            </span>
+          </div>
+          <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight text-[#0A1630]">
+            Qui suis-je ?
+          </h2>
+        </motion.div>
+
         {/* ============ GRID : PHOTO (plus large) | TEXTE ============ */}
-        <div className="grid lg:grid-cols-[1.4fr_1fr] gap-10 lg:gap-14 items-center">
+        <div className="grid lg:grid-cols-[1.4fr_1fr] gap-10 lg:gap-14 items-start">
           
           {/* ============ COLONNE GAUCHE : PHOTO WORKSPACE GRANDE ============ */}
           <motion.div
@@ -37,20 +56,6 @@ export default function Presentation() {
 
           {/* ============ COLONNE DROITE : TEXTE ============ */}
           <div>
-            {/* Label */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5 }}
-              className="flex items-center gap-3 mb-4"
-            >
-              <div className="w-10 h-[2px] bg-blue-600" />
-              <span className="text-sm font-semibold text-blue-600 uppercase tracking-wider">
-                À propos de moi
-              </span>
-            </motion.div>
-
             {/* Titre engagé */}
             <motion.h2
               initial={{ opacity: 0, y: 20 }}

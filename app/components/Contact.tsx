@@ -6,7 +6,7 @@ import { FaGithub, FaLinkedin } from 'react-icons/fa';
 
 export default function Contact() {
   return (
-    <section id="contact" className="relative py-24 lg:py-32 bg-[#FCFCFD] text-neutral-900 overflow-hidden">
+    <section id="contact" className="relative pt-8 pb-24 lg:pt-10 lg:pb-32 bg-[#FCFCFD] text-neutral-900 overflow-hidden">
       {/* Grille de fond */}
       <div
         className="absolute inset-0 opacity-[0.04] pointer-events-none"
@@ -55,12 +55,9 @@ export default function Contact() {
           transition={{ duration: 0.6 }}
           className="mb-16"
         >
-          <div className="flex items-center gap-3 mb-4">
-            <div className="w-10 h-[2px] bg-blue-600" />
-            <span className="text-sm font-semibold text-blue-600 uppercase tracking-wider">
-              Contact
-            </span>
-          </div>
+          <span className="inline-block mb-5 px-6 py-2.5 rounded-full bg-[#0A1630] text-white text-base md:text-lg font-semibold">
+            Contact
+          </span>
           <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight mb-4">
             Construisons quelque chose ensemble.
           </h2>

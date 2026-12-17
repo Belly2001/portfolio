@@ -3,7 +3,6 @@ import Hero from './components/Hero';
 import Presentation from './components/Presentation';
 import Parcours from './components/Parcours';
 import Projects from './components/Projects';
-import SkillsMarquee from './components/SkillsMarquee';
 import Skills from './components/Skills';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
@@ -16,7 +15,6 @@ export default function Home() {
         <Hero />
         <Presentation />
         <Projects />
-        <SkillsMarquee />
         <Skills />
         <Parcours />
         <Contact />
